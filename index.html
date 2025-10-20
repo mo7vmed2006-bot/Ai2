@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eng. Mohamed Sadam AI Company — Sohag, Egypt</title>
+
+<!-- Favicon (SVG data URI) -->
+<link rel="icon" href="data:image/svg+xml;utf8,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <defs>
+    <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+      <stop offset='0' stop-color='%2300e5ff'/>
+      <stop offset='1' stop-color='%23007bff'/>
+    </linearGradient>
+  </defs>
+  <rect width='100' height='100' rx='18' fill='%23010a10'/>
+  <g transform='translate(18,18) scale(0.64)'>
+    <path d='M34 6 C20 6 10 16 10 30 C10 44 34 58 34 58 C34 58 58 44 58 30 C58 16 48 6 34 6 Z' fill='url(%23g)' />
+    <text x='34' y='34' font-size='22' font-family='Arial' fill='%23010a10' font-weight='700' text-anchor='middle' dominant-baseline='middle'>AI</text>
+  </g>
+</svg>" />
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#050507;
+    --card:#0b0d10;
+    --muted:#95a0b5;
+    --neon1:#00e5ff;
+    --neon2:#007bff;
+    --accent:linear-gradient(90deg,var(--neon1),var(--neon2));
+    --glass: rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background:var(--bg);
+    color:#e6eef8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* canvas background */
+  #bgCanvas{position:fixed; inset:0; z-index:0;}
+
+  /* top nav */
+  header{
+    position:fixed; top:18px; left:18px; right:18px; z-index:40;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 18px; border-radius:12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 6px 26px rgba(2,6,23,0.5);
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(0,128,255,0.06);
+  }
+  .brand{display:flex; align-items:center; gap:12px}
+  .logo{
+    width:56px; height:56px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--neon1),var(--neon2));
+    color:#03040a; font-weight:800; font-size:14px;
+    box-shadow:0 6px 20px rgba(0,123,255,0.12), inset 0 -6px 20px rgba(0,0,0,0.12);
+  }
+  .brand .title{line-height:1}
+  .brand .title .name{font-weight:800; font-size:14px; color:#eaf6ff}
+  .brand .title .tag{font-size:11px; color:var(--muted)}
+
+  nav ul{display:flex; gap:18px; list-style:none; margin:0; padding:0}
+  nav a{color:var(--muted); text-decoration:none; font-weight:600; font-size:13px; padding:8px 12px; border-radius:8px}
+  nav a:hover{color:#e6f9ff; box-shadow:0 6px 18px rgba(0,123,255,0.06), inset 0 -2px 30px rgba(0,229,255,0.02); background:rgba(0,123,255,0.03)}
+
+  /* hero */
+  .hero{
+    min-height:88vh; padding:120px 6% 60px; position:relative; z-index:10;
+    display:flex; align-items:center; gap:36px;
+  }
+  .hero .left{flex:1}
+  .hero h1{
+    font-size:40px; margin:0 0 10px; line-height:1.02;
+    background: linear-gradient(90deg,var(--neon1),var(--neon2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-weight:900;
+    text-shadow:0 6px 30px rgba(0,123,255,0.06);
+  }
+  .hero p.lead{color:var(--muted); margin:8px 0 20px; max-width:680px}
+
+  .cta{display:flex; gap:12px; align-items:center}
+  .btn-primary{
+    padding:12px 18px; border-radius:12px; background:linear-gradient(90deg,var(--neon1),var(--neon2));
+    color:#03040a; font-weight:800; border:0; cursor:pointer; box-shadow:0 8px 30px rgba(0,123,255,0.15);
+  }
+  .btn-ghost{
+    padding:10px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); color:var(--muted); background:transparent; cursor:pointer;
+  }
+
+  /* hero card (profile) */
+  .card{
+    width:420px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:14px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,0.6); border:1px solid rgba(0,123,255,0.06);
+  }
+  .logo-svg{width:86px; height:86px; display:block; margin:0 auto 8px}
+  .card h3{margin:6px 0 4px; text-align:center}
+  .card p{color:var(--muted); text-align:center; margin:0 0 14px}
+
+  .stats{display:flex; gap:10px; justify-content:center}
+  .stat{flex:1; text-align:center; padding:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border-radius:10px; border:1px solid rgba(255,255,255,0.02)}
+  .stat b{display:block; font-size:18px; color:#e8fbff}
+
+  /* sections */
+  main{position:relative; z-index:10}
+  section{padding:48px 6%}
+  h2{font-size:22px; margin:0 0 18px; color:#dff8ff; font-weight:800}
+  .grid{display:grid; gap:18px}
+  .services{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .service{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:18px; border-radius:12px; border:1px solid rgba(0,123,255,0.04);
+    box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  }
+  .service h3{margin:0 0 8px; color:#e8fbff}
+  .service p{color:var(--muted); margin:0}
+
+  /* projects */
+  .projects-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+  /* about */
+  .about{display:flex; gap:20px; align-items:center; flex-wrap:wrap}
+  .about .text{flex:1; min-width:280px}
+  .about .visual{width:420px; min-width:260px; border-radius:12px; overflow:hidden; border:1px solid rgba(0,123,255,0.04); background:linear-gradient(135deg, rgba(0,123,255,0.03), rgba(0,229,255,0.02)); padding:12px}
+
+  /* contact */
+  .contact-card{max-width:880px; margin:auto; display:grid; grid-template-columns:1fr 360px; gap:20px}
+  .contact-card form{display:grid; gap:12px}
+  input,textarea{padding:12px; background:transparent; border-radius:10px; border:1px solid rgba(255,255,255,0.04); color:#eaf6ff}
+  button[type=submit]{padding:12px; border-radius:10px; border:0; background:linear-gradient(90deg,var(--neon1),var(--neon2)); color:#03040a; font-weight:800}
+
+  footer{padding:30px 6%; color:var(--muted); border-top:1px solid rgba(255,255,255,0.02)}
+
+  /* small screens */
+  @media (max-width:900px){
+    header{flex-direction:column; gap:10px}
+    .hero{padding:110px 4% 40px; flex-direction:column; align-items:flex-start}
+    .card{width:100%}
+    .contact-card{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+
+  /* subtle entry animation */
+  .fade-up{opacity:0; transform:translateY(12px); animation:fadeUp 0.9s forwards}
+  @keyframes fadeUp{to{opacity:1; transform:none}}
+
+  /* neon underline for headings */
+  .neon-underline{
+    display:inline-block; position:relative; padding-bottom:6px;
+  }
+  .neon-underline::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:4px;
+    background: linear-gradient(90deg,var(--neon1),var(--neon2)); filter:blur(6px); opacity:0.9; border-radius:4px;
+    transform:translateY(6px); transition:0.3s;
+  }
+</style>
+</head>
+<body>
+
+<!-- animated canvas background -->
+<canvas id="bgCanvas"></canvas>
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <!-- small brain SVG inside logo box -->
+      <svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#007bff"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="10" fill="none" />
+        <path d="M22 12c-6 0-10 6-10 12s4 8 4 12 4 8 8 8h16c4 0 8-4 8-8s4-4 4-8-4-12-10-12c-2 0-4 1-5 2" fill="url(#lg)"/>
+        <text x="32" y="40" font-size="10" font-weight="700" text-anchor="middle" fill="#03040a">AI</text>
+      </svg>
+    </div>
+    <div class="title">
+      <div class="name">Eng. Mohamed Sadam AI Company</div>
+      <div class="tag">Sohag, Egypt — AI Solutions & ML</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="left fade-up" style="animation-delay:0.05s">
+      <h1>Build smarter systems with <span style="background:transparent">AI</span></h1>
+      <p class="lead">We design tailored AI & ML solutions — computer vision, predictive analytics, recommendation systems, and intelligent chatbots — to help Egyptian businesses (Sohag & beyond) scale with data-driven decisions.</p>
+      <div class="cta">
+        <a class="btn-primary" href="#contact">Request Proposal</a>
+        <a class="btn-ghost" href="#projects">See Projects</a>
+      </div>
+
+      <div style="margin-top:20px" class="stats">
+        <div class="stat"><b>5+</b><small style="display:block;color:var(--muted)">Years</small></div>
+        <div class="stat"><b>20+</b><small style="display:block;color:var(--muted)">Projects</small></div>
+        <div class="stat"><b>10+</b><small style="display:block;color:var(--muted)">Local Clients</small></div>
+      </div>
+    </div>
+
+    <aside class="card fade-up" style="animation-delay:0.12s">
+      <!-- big logo SVG (brain + circuits) -->
+      <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#007bff"/></linearGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- stylized brain outline -->
+        <g transform="translate(10,10) scale(0.8)" filter="url(#glow)">
+          <path d="M80 10 C60 10 40 20 32 36 C20 48 20 66 32 78 C28 92 34 108 52 116 C68 123 92 123 110 116 C128 109 142 94 136 78 C150 66 150 48 140 36 C132 22 110 10 90 10 Z" fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- circuits -->
+          <circle cx="50" cy="70" r="4" fill="#061018"/>
+          <path d="M50 70 L40 58" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="140" cy="70" r="4" fill="#061018"/>
+          <path d="M140 70 L150 58" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- AI text overlay -->
+        <text x="100" y="170" font-family="Arial" font-weight="900" font-size="32" text-anchor="middle" fill="url(#g1)">AI</text>
+      </svg>
+
+      <h3>Eng. Mohamed Sadam</h3>
+      <p>AI Engineer & ML Specialist — Sohag, Egypt. We craft production-ready models and systems tailored to business needs.</p>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><b>Consult</b><small style="display:block;color:var(--muted)">Strategy</small></div>
+        <div class="stat"><b>Build</b><small style="display:block;color:var(--muted)">Models</small></div>
+        <div class="stat"><b>Deploy</b><small style="display:block;color:var(--muted)">Scale</small></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="fade-up" style="animation-delay:0.18s">
+    <h2 class="neon-underline">About</h2>
+    <div class="about" style="margin-top:16px">
+      <div class="text">
+        <p style="color:var(--muted)">Eng. Mohamed Sadam runs a specialized AI studio in Sohag focusing on practical, measurable AI adoption: from prototyping to production. We work with private and public sector clients to solve real problems using data.</p>
+        <ul style="color:var(--muted)">
+          <li>Computer Vision (inspection, detection)</li>
+          <li>Predictive Models & Time Series</li>
+          <li>Recommendation Systems & Personalization</li>
+          <li>Conversational AI & NLP</li>
+        </ul>
+        <p style="margin-top:12px; color:var(--muted)"><strong>Location:</strong> Sohag, Egypt</p>
+      </div>
+      <div class="visual">
+        <!-- AI illustration (SVG) -->
+        <svg viewBox="0 0 600 340" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#00111a"/><stop offset="1" stop-color="#001e37"/></linearGradient>
+            <linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#007bff"/></linearGradient>
+          </defs>
+          <rect rx="12" width="100%" height="100%" fill="url(#bg)"/>
+          <g transform="translate(40,20)">
+            <rect x="10" y="20" width="220" height="220" rx="12" fill="#071222" stroke="url(#lg2)" stroke-width="2"/>
+            <g transform="translate(260,40)">
+              <circle cx="80" cy="80" r="70" fill="none" stroke="url(#lg2)" stroke-width="3"/>
+              <path d="M40 30 L120 130" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M120 30 L40 130" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="fade-up" style="animation-delay:0.22s">
+    <h2 class="neon-underline">Services</h2>
+    <div class="grid services" style="margin-top:16px">
+      <div class="service">
+        <h3>Computer Vision</h3>
+        <p>Inspection, defect detection, object recognition, and video analytics for factories & surveillance.</p>
+      </div>
+      <div class="service">
+        <h3>Predictive Analytics</h3>
+        <p>Sales forecasting, demand prediction, maintenance scheduling using time-series and tabular models.</p>
+      </div>
+      <div class="service">
+        <h3>NLP & Conversational AI</h3>
+        <p>Chatbots, text classification, automated summarization and Arabic language support.</p>
+      </div>
+      <div class="service">
+        <h3>Recommendation Systems</h3>
+        <p>Personalized recommendations for e-commerce, content, and services to lift conversions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-up" style="animation-delay:0.26s">
+    <h2 class="neon-underline">Projects</h2>
+    <div class="grid projects-grid" style="margin-top:16px">
+      <div class="service">
+        <h3>Industrial Defect Detection</h3>
+        <p>Vision system that reduced false rejects by 72% on production line via CNN-based models.</p>
+      </div>
+      <div class="service">
+        <h3>Customer Churn Model</h3>
+        <p>Predictive model for telecom client retention that boosted targeting efficiency.</p>
+      </div>
+      <div class="service">
+        <h3>Smart Chatbot</h3>
+        <p>Arabic-enabled conversational assistant handling FAQs and lead capture for a local bank.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-up" style="animation-delay:0.3s">
+    <h2 class="neon-underline">Contact</h2>
+    <div class="contact-card" style="margin-top:16px">
+      <div>
+        <p style="color:var(--muted)">Send us a message — we'll reply within 1-2 working days. This is a demo contact form (no backend). Replace form action with your server endpoint when ready.</p>
+        <form id="contactForm">
+          <input id="name" type="text" placeholder="الاسم" required />
+          <input id="email" type="email" placeholder="البريد الإلكتروني" required />
+          <input id="subject" type="text" placeholder="الموضوع" />
+          <textarea id="message" rows="6" placeholder="رسالتك..." required></textarea>
+          <div style="display:flex; gap:10px; align-items:center">
+            <button type="submit">Send Message</button>
+            <div style="color:var(--muted)">Or call: <strong style="color:#dff8ff">010-XXX-XXXX</strong></div>
+          </div>
+        </form>
+      </div>
+
+      <div style="padding:18px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border:1px solid rgba(0,123,255,0.04)">
+        <h3 style="margin-top:0">Office — Sohag</h3>
+        <p style="color:var(--muted)">Eng. Mohamed Sadam AI Company<br/>Sohag, Egypt</p>
+        <p style="color:var(--muted)"><strong>Email:</strong> info@msadam-ai.com (demo)</p>
+        <div style="margin-top:12px">
+          <iframe title="map" style="width:100%;height:180px;border:0;border-radius:8px" srcdoc="<html><body style='margin:0;background:#05101a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial;'>Sohag, Egypt (map placeholder)</body></html>"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>&copy; <span id="year"></span> Eng. Mohamed Sadam AI Company — All rights reserved</div>
+    <div style="color:var(--muted)">Designed & Built in Sohag</div>
+  </div>
+</footer>
+
+<script>
+/* set year */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* contact form demo */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  if(!name || !email || !msg){ alert('من فضلك املأ الحقول المطلوبة'); return; }
+  alert('Thanks ' + name + '! Your message has been received (demo).');
+  this.reset();
+});
+
+/* smooth scroll for anchors */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* Animated neon particle background (canvas) */
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+const points = [];
+const POINTS = Math.max(40, Math.floor((W*H)/90000)); // scale count by screen
+for(let i=0;i<POINTS;i++){
+  points.push({
+    x: Math.random()*W,
+    y: Math.random()*H,
+    vx: (Math.random()-0.5)*0.6,
+    vy: (Math.random()-0.5)*0.6,
+    r: 1 + Math.random()*2
+  });
+}
+
+function resize(){
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+}
+addEventListener('resize', resize);
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // subtle gradient background
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0, '#03040a');
+  g.addColorStop(1, '#00121b');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,W,H);
+
+  // draw lines
+  for(let i=0;i<POINTS;i++){
+    const p = points[i];
+    for(let j=i+1;j<POINTS;j++){
+      const q = points[j];
+      const dx = p.x - q.x;
+      const dy = p.y - q.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if(d < 140){
+        const alpha = 0.12 * (1 - d/140);
+        ctx.strokeStyle = `rgba(0,150,255,${alpha})`;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // draw points glow
+  points.forEach(p=>{
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < -10) p.x = W + 10;
+    if(p.x > W + 10) p.x = -10;
+    if(p.y < -10) p.y = H + 10;
+    if(p.y > H + 10) p.y = -10;
+
+    const rg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 20);
+    rg.addColorStop(0, 'rgba(0,229,255,0.9)');
+    rg.addColorStop(0.25, 'rgba(0,123,255,0.6)');
+    rg.addColorStop(1, 'rgba(0,123,255,0.0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 10+p.r*1.6, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* small fade-up animations on load */
+document.querySelectorAll('.fade-up').forEach((el, idx)=>{
+  el.style.animationDelay = (idx*80)+'ms';
+});
+</script>
+
+</body>
+</html>
